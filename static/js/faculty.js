@@ -102,6 +102,14 @@ function filterFacultyCategory(catId, btn) {
 }
 
 function handleFacultySearch() {
+  const input = document.getElementById("fac-search-input");
+  const kbd = document.getElementById("fac-search-kbd");
+  const clearBtn = document.getElementById("fac-search-clear");
+  if (input && kbd && clearBtn) {
+    const hasVal = input.value.trim().length > 0;
+    kbd.style.display = hasVal ? "none" : "inline-block";
+    clearBtn.style.display = hasVal ? "flex" : "none";
+  }
   clearTimeout(facultySearchTimer);
   facultySearchTimer = setTimeout(() => {
     loadFacultyResources();
@@ -144,11 +152,11 @@ async function loadFacultyResources() {
 
       let actionBtn = "";
       if (isOwner) {
-        actionBtn = `<span class="badge" style="font-size: 0.8rem; color: #0284c7; font-weight: 600;">(Your Department Asset)</span>`;
+        actionBtn = `<span class="badge" style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Your Department Asset</span>`;
       } else if (isAvailable) {
-        actionBtn = `<button class="btn btn-primary btn-sm" onclick='openFacultyBookingModal(${JSON.stringify(r)})' style="background: #0284c7;">Reserve Equipment</button>`;
+        actionBtn = `<button class="btn btn-primary btn-sm" onclick='openFacultyBookingModal(${JSON.stringify(r)})'>Reserve Equipment</button>`;
       } else {
-        actionBtn = `<button class="btn btn-outline btn-sm" disabled style="opacity: 0.6; cursor: not-allowed;">Unavailable</button>`;
+        actionBtn = `<button class="btn btn-outline btn-sm" disabled>Unavailable</button>`;
       }
 
       const card = document.createElement("div");
@@ -225,6 +233,7 @@ async function submitFacultyBookingRequest() {
       alertEl.className = "alert alert-success";
       alertEl.textContent = data.message;
       alertEl.style.display = "block";
+      if (window.showToast) window.showToast("Equipment reservation submitted", "success");
 
       setTimeout(() => {
         closeFacultyBookingModal();
@@ -290,6 +299,7 @@ async function submitFacultyNewResource(e) {
       alertEl.className = "alert alert-success";
       alertEl.textContent = data.message;
       alertEl.style.display = "block";
+      if (window.showToast) window.showToast("Equipment reservation submitted", "success");
 
       setTimeout(() => {
         closeAddFacultyResourceModal();

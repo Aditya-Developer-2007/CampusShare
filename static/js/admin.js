@@ -34,6 +34,10 @@ function handleAdminLogout() {
 }
 
 function showAdminAlert(message, type = "success") {
+  if (window.showToast) {
+    window.showToast(message, type);
+    return;
+  }
   const alertEl = document.getElementById("admin-alert");
   alertEl.className = `alert alert-${type}`;
   alertEl.textContent = message;

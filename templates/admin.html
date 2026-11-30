@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CampusShare – Administrator Portal</title>
+  <title>CampusShare — Admin Console</title>
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
@@ -11,74 +11,109 @@
   <!-- Top Navbar -->
   <nav class="navbar">
     <a href="/admin" class="brand">
-      <div class="brand-icon">🛡️</div>
-      <span>CampusShare Admin</span>
+      <div class="brand-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span>CampusShare</span>
+      <span class="brand-sub">Admin</span>
     </a>
     <div class="nav-actions">
-      <div class="user-badge" style="background: #fef3c7; border-color: #fde68a; color: #92400e;">
-        🛡️ <span id="admin-name">Admin</span>
+      <div class="user-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span id="admin-name">Admin</span>
       </div>
-      <button class="btn btn-outline btn-sm" onclick="handleAdminLogout()">
-        Logout
+      <button class="btn btn-ghost btn-sm" onclick="handleAdminLogout()">
+        Sign out
       </button>
     </div>
   </nav>
 
   <div class="container">
-    <div style="margin-bottom: 1.5rem;">
-      <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-main);">
-        Administrator Operations & DBMS Control
-      </h1>
-      <p style="color: var(--text-muted); font-size: 0.9rem;">
-        Monitor campus resource requests, oversee student records, and manage inventory.
-      </p>
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Operations Console</h1>
+        <p class="page-subtitle">Review booking requests, oversee student accounts, and manage campus inventory.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="loadAdminData()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        Refresh Data
+      </button>
     </div>
 
     <!-- Live Statistics Metric Cards -->
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-icon">👥</div>
-        <div>
-          <div class="stat-number" id="stat-students">0</div>
-          <div class="stat-label">Registered Students</div>
+        <div class="stat-header">
+          <span class="stat-label">Registered Students</span>
+          <span class="stat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
         </div>
+        <div class="stat-number" id="stat-students">0</div>
       </div>
 
       <div class="stat-card">
-        <div class="stat-icon">📦</div>
-        <div>
-          <div class="stat-number" id="stat-resources">0</div>
-          <div class="stat-label">Total Resources Listed</div>
+        <div class="stat-header">
+          <span class="stat-label">Total Resources</span>
+          <span class="stat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </span>
         </div>
+        <div class="stat-number" id="stat-resources">0</div>
       </div>
 
-      <div class="stat-card" style="border-left: 4px solid #f59e0b;">
-        <div class="stat-icon" style="background: #fef3c7; color: #b45309;">⏳</div>
-        <div>
-          <div class="stat-number" id="stat-pending" style="color: #b45309;">0</div>
-          <div class="stat-label">Pending Requests</div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Pending Requests</span>
+          <span class="stat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </span>
         </div>
+        <div class="stat-number" id="stat-pending">0</div>
       </div>
 
-      <div class="stat-card" style="border-left: 4px solid #10b981;">
-        <div class="stat-icon" style="background: #d1fae5; color: #047857;">🔄</div>
-        <div>
-          <div class="stat-number" id="stat-active" style="color: #047857;">0</div>
-          <div class="stat-label">Active Approved Loans</div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Active Loans</span>
+          <span class="stat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </span>
         </div>
+        <div class="stat-number" id="stat-active">0</div>
       </div>
     </div>
 
     <!-- Navigation Tabs -->
     <div class="view-tabs">
       <button class="view-tab active" id="tab-admin-bookings" onclick="switchAdminTab('bookings')">
-        📝 Booking Requests Management
+        Booking Requests
       </button>
       <button class="view-tab" id="tab-admin-inventory" onclick="switchAdminTab('inventory')">
-        📦 Resource Inventory
+        Resource Inventory
       </button>
       <button class="view-tab" id="tab-admin-students" onclick="switchAdminTab('students')">
-        🎓 Student Directory
+        Student Directory
       </button>
     </div>
 
@@ -87,9 +122,11 @@
 
     <!-- SECTION 1: BOOKINGS MANAGEMENT -->
     <div id="section-admin-bookings">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h3>All Student Booking Requests</h3>
-        <button class="btn btn-outline btn-sm" onclick="loadAdminData()">🔄 Refresh Requests</button>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">All Booking Requests</h2>
+          <p class="section-subtitle">Approve, reject, or mark active loans as returned.</p>
+        </div>
       </div>
 
       <div class="table-container">
@@ -97,18 +134,18 @@
           <thead>
             <tr>
               <th>ID</th>
-              <th>Student Name</th>
+              <th>Borrower</th>
               <th>Branch</th>
-              <th>Resource Requested</th>
+              <th>Resource</th>
               <th>Category</th>
               <th>Booking Date</th>
               <th>Return Date</th>
               <th>Status</th>
-              <th>Approval Actions</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="admin-bookings-tbody">
-            <tr><td colspan="9" style="text-align: center;">Loading bookings...</td></tr>
+            <tr><td colspan="9" style="text-align: center; color: var(--text-muted);">Loading bookings...</td></tr>
           </tbody>
         </table>
       </div>
@@ -116,8 +153,11 @@
 
     <!-- SECTION 2: RESOURCE INVENTORY -->
     <div id="section-admin-inventory" style="display: none;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h3>Complete Campus Resource Catalog</h3>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Resource Catalog</h2>
+          <p class="section-subtitle">Complete inventory of shared student and departmental items.</p>
+        </div>
       </div>
 
       <div class="table-container">
@@ -127,13 +167,13 @@
               <th>ID</th>
               <th>Resource Name</th>
               <th>Category</th>
-              <th>Owner / Shared By</th>
+              <th>Shared By</th>
               <th>Availability</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody id="admin-inventory-tbody">
-            <tr><td colspan="6" style="text-align: center;">Loading inventory...</td></tr>
+            <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Loading inventory...</td></tr>
           </tbody>
         </table>
       </div>
@@ -141,8 +181,11 @@
 
     <!-- SECTION 3: STUDENT DIRECTORY -->
     <div id="section-admin-students" style="display: none;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h3>Registered Student Accounts</h3>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Registered Students</h2>
+          <p class="section-subtitle">Active student accounts in the system.</p>
+        </div>
       </div>
 
       <div class="table-container">
@@ -153,11 +196,11 @@
               <th>Name</th>
               <th>Email</th>
               <th>Branch</th>
-              <th>Academic Year</th>
+              <th>Year</th>
             </tr>
           </thead>
           <tbody id="admin-students-tbody">
-            <tr><td colspan="5" style="text-align: center;">Loading student records...</td></tr>
+            <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Loading student records...</td></tr>
           </tbody>
         </table>
       </div>
@@ -166,7 +209,7 @@
   </div>
 
   <footer>
-    CampusShare &copy; 2026 – Smart Campus Resource Sharing & Booking System (Admin Control Center)
+    CampusShare &copy; 2026 &middot; Admin Console
   </footer>
 
   <script src="/static/js/api.js"></script>

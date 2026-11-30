@@ -111,6 +111,14 @@ function filterCategory(categoryId, pillElement) {
 }
 
 function handleSearch() {
+  const input = document.getElementById("search-input");
+  const kbd = document.getElementById("search-kbd");
+  const clearBtn = document.getElementById("search-clear");
+  if (input && kbd && clearBtn) {
+    const hasVal = input.value.trim().length > 0;
+    kbd.style.display = hasVal ? "none" : "inline-block";
+    clearBtn.style.display = hasVal ? "flex" : "none";
+  }
   clearTimeout(searchDebounceTimer);
   searchDebounceTimer = setTimeout(() => {
     loadResources();
@@ -240,6 +248,7 @@ async function submitBookingRequest() {
       alertEl.className = "alert alert-success";
       alertEl.textContent = data.message;
       alertEl.style.display = "block";
+      if (window.showToast) window.showToast("Booking request submitted", "success");
 
       setTimeout(() => {
         closeBookingModal();
@@ -307,6 +316,7 @@ async function submitNewResource(e) {
       alertEl.className = "alert alert-success";
       alertEl.textContent = data.message;
       alertEl.style.display = "block";
+      if (window.showToast) window.showToast("Booking request submitted", "success");
 
       setTimeout(() => {
         closeAddResourceModal();

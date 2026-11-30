@@ -5,6 +5,7 @@ Resource Management, Booking Workflows, and Database State Transitions.
 """
 
 import app
+from datetime import date, timedelta
 
 class MockHandler:
     def __init__(self):
@@ -79,7 +80,7 @@ def run_tests():
         "student_id": 1,
         "borrower_type": "Student",
         "resource_id": new_printer_id,
-        "return_date": "2026-11-25"
+        "return_date": str(date.today() + timedelta(days=5))
     })
     assert handler.sent_status == 200 and handler.sent_data["success"] is True
     new_booking_id = handler.sent_data["booking_id"]

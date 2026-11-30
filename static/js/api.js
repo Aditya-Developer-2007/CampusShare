@@ -98,6 +98,71 @@ window.apiCall = async function(endpoint, options = {}) {
   return handleClientSideFallback(endpoint, options);
 };
 
+// ============================================================
+// Interactive UI/UX Helpers (Toasts, Modals, Shortcuts, Presets)
+// ============================================================
+window.showToast = function(message, type = "default") {
+  let container = document.getElementById("toast-container");
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "toast-container";
+    container.className = "toast-container";
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement("div");
+  toast.className = `toast${type !== "default" ? " toast-" + type : ""}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add("toast-out");
+    setTimeout(() => toast.remove(), 160);
+  }, 3000);
+};
+
+window.setReturnDateOffset = function(inputId, days) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const target = new Date();
+  target.setDate(target.getDate() + days);
+  input.value = target.toISOString().split("T")[0];
+  input.dispatchEvent(new Event("change"));
+};
+
+window.togglePasswordVisibility = function(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const isPassword = input.type === "password";
+  input.type = isPassword ? "text" : "password";
+  btn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+  btn.style.color = isPassword ? "var(--text-main)" : "var(--text-muted)";
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Close modal when clicking backdrop
+  document.querySelectorAll(".modal-overlay").forEach(overlay => {
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove("active");
+      }
+    });
+  });
+
+  // Escape key closes active modals; "/" focuses search input
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".modal-overlay.active").forEach(m => m.classList.remove("active"));
+    }
+    if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+      const searchEl = document.getElementById("search-input") || document.getElementById("fac-search-input");
+      if (searchEl) {
+        e.preventDefault();
+        searchEl.focus();
+      }
+    }
+  });
+});
+
 function handleClientSideFallback(endpoint, options) {
   const store = getLocalStore();
   const method = (options.method || "GET").toUpperCase();

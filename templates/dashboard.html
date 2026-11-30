@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CampusShare – Student Dashboard</title>
+  <title>CampusShare — Student Dashboard</title>
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
@@ -11,18 +11,34 @@
   <!-- Top Navbar -->
   <nav class="navbar">
     <a href="/dashboard" class="brand">
-      <div class="brand-icon">🎓</div>
+      <div class="brand-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
       <span>CampusShare</span>
     </a>
     <div class="nav-actions">
       <div class="user-badge" id="user-display">
-        👤 <span id="user-name">Loading...</span> (<span id="user-branch">CSE</span>)
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span id="user-name">Loading...</span>
+        <span style="color: var(--text-light);">&middot;</span>
+        <span id="user-branch">CSE</span>
       </div>
       <button class="btn btn-primary btn-sm" onclick="openAddResourceModal()">
-        + Share a Resource
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Share Resource
       </button>
-      <button class="btn btn-outline btn-sm" onclick="handleLogout()">
-        Logout
+      <button class="btn btn-ghost btn-sm" onclick="handleLogout()">
+        Sign out
       </button>
     </div>
   </nav>
@@ -31,33 +47,41 @@
     <!-- View Switcher Tabs -->
     <div class="view-tabs">
       <button class="view-tab active" id="tab-explore" onclick="switchDashboardTab('explore')">
-        📦 Explore Campus Resources
+        Explore Resources
       </button>
       <button class="view-tab" id="tab-my-bookings" onclick="switchDashboardTab('my-bookings')">
-        📋 My Borrowing History (<span id="my-bookings-count">0</span>)
+        Borrowing History
+        <span class="tab-count" id="my-bookings-count">0</span>
       </button>
     </div>
 
     <!-- TAB 1: EXPLORE RESOURCES -->
     <div id="section-explore">
-      <!-- Search & Filters Hero -->
-      <div class="dashboard-hero">
-        <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--primary);">
-          Find & Borrow Campus Resources
-        </h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">
-          Borrow lab kits, laptops, reference books, cameras, and study rooms shared by students and departments.
-        </p>
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Campus Resources</h1>
+          <p class="page-subtitle">Borrow lab kits, laptops, reference books, cameras, and study spaces.</p>
+        </div>
+      </div>
 
+      <!-- Search & Filters -->
+      <div class="filter-panel">
         <div class="search-filter-bar">
           <div class="search-input-wrap">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="search-input" class="search-input" 
-                   placeholder="Search by resource name (e.g., Laptop, Arduino, Camera, Book)..." 
+            <span class="search-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input type="text" id="search-input" class="search-input"
+                   placeholder="Search by name (e.g. Laptop, Arduino, Camera, Book)..."
                    oninput="handleSearch()">
+            <span class="search-kbd" id="search-kbd">/</span>
+            <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" onclick="document.getElementById('search-input').value=''; handleSearch();">&times;</button>
           </div>
 
-          <select id="status-filter" class="form-control" style="width: auto; min-width: 160px;" onchange="loadResources()">
+          <select id="status-filter" class="form-control status-select" onchange="loadResources()">
             <option value="">All Statuses</option>
             <option value="Available" selected>Available Only</option>
             <option value="Booked">Currently Booked</option>
@@ -65,35 +89,44 @@
           </select>
         </div>
 
-        <!-- Category Pills -->
         <div class="category-pills" id="category-pills">
-          <button class="category-pill active" onclick="filterCategory('', this)">All Categories</button>
-          <!-- Loaded dynamically -->
+          <button class="category-pill active" onclick="filterCategory('', this)">All</button>
         </div>
       </div>
 
-      <!-- Resource Cards Grid -->
-      <div id="resource-loading" style="text-align: center; padding: 2rem; color: var(--text-muted);">
-        Loading resources from database...
+      <!-- Resource Grid -->
+      <div id="resource-loading" class="loading-state">
+        Loading resources...
       </div>
       <div class="resource-grid" id="resource-grid" style="display: none;"></div>
-      
+
       <!-- Empty State -->
       <div id="resource-empty" class="empty-state" style="display: none;">
-        <div class="empty-state-icon">🔍</div>
-        <h3>No resources found</h3>
-        <p>Try searching for a different keyword or resetting category filters.</p>
+        <div class="empty-state-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <h3>No matching resources</h3>
+        <p>Try adjusting your search query or clearing category filters.</p>
       </div>
     </div>
 
     <!-- TAB 2: MY BOOKINGS HISTORY -->
     <div id="section-my-bookings" style="display: none;">
-      <div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+      <div class="section-header">
         <div>
-          <h2 style="font-size: 1.3rem; font-weight: 700;">My Resource Requests & Loans</h2>
-          <p style="color: var(--text-muted); font-size: 0.85rem;">Track approval status and upcoming return dates.</p>
+          <h2 class="section-title">My Requests &amp; Loans</h2>
+          <p class="section-subtitle">Track approval status and upcoming return dates.</p>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="loadMyBookings()">🔄 Refresh</button>
+        <button class="btn btn-outline btn-sm" onclick="loadMyBookings()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          Refresh
+        </button>
       </div>
 
       <div class="table-container">
@@ -108,37 +141,37 @@
               <th>Status</th>
             </tr>
           </thead>
-          <tbody id="my-bookings-table-body">
-            <!-- Loaded dynamically -->
-          </tbody>
+          <tbody id="my-bookings-table-body"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- ============================================================
-       MODAL: Request to Borrow Resource
-       ============================================================ -->
+  <!-- MODAL: Request to Borrow Resource -->
   <div class="modal-overlay" id="booking-modal">
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="modal-resource-title">Request Resource</h3>
-        <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+        <button class="modal-close" onclick="closeBookingModal()" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
         <div id="modal-alert" class="alert"></div>
         <input type="hidden" id="modal-resource-id">
 
-        <p id="modal-resource-desc" style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;"></p>
-        <div style="background: var(--primary-light); border: 1px solid var(--primary-border); padding: 0.75rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem;">
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Resource Owner:</div>
-          <div style="font-weight: 600; color: var(--primary);" id="modal-owner-name">Prof. / Student</div>
+        <p id="modal-resource-desc" style="color: var(--text-muted); font-size: 13px; margin-bottom: 14px;"></p>
+        <div class="modal-info-box">
+          <div class="modal-info-label">Resource Owner</div>
+          <div class="modal-info-value" id="modal-owner-name">Owner</div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" style="margin-bottom: 0;">
           <label for="booking-return-date">Requested Return Date</label>
           <input type="date" id="booking-return-date" class="form-control" required>
-          <small style="color: var(--text-light); font-size: 0.75rem;">Return date must be today or in the future.</small>
+          <div class="date-presets">
+            <button type="button" class="date-preset-btn" onclick="setReturnDateOffset('booking-return-date', 1)">Tomorrow</button>
+            <button type="button" class="date-preset-btn" onclick="setReturnDateOffset('booking-return-date', 3)">+3 Days</button>
+            <button type="button" class="date-preset-btn" onclick="setReturnDateOffset('booking-return-date', 7)">+1 Week</button>
+          </div>
         </div>
       </div>
       <div class="modal-footer">
@@ -150,16 +183,14 @@
     </div>
   </div>
 
-  <!-- ============================================================
-       MODAL: Add / Share New Resource
-       ============================================================ -->
+  <!-- MODAL: Add / Share New Resource -->
   <div class="modal-overlay" id="add-resource-modal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Share a New Campus Resource</h3>
-        <button class="modal-close" onclick="closeAddResourceModal()">&times;</button>
+        <h3>Share a Campus Resource</h3>
+        <button class="modal-close" onclick="closeAddResourceModal()" aria-label="Close">&times;</button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" style="padding-bottom: 0;">
         <div id="add-res-alert" class="alert"></div>
 
         <form id="add-resource-form" onsubmit="submitNewResource(event)">
@@ -172,16 +203,15 @@
             <label for="res-category">Category</label>
             <select id="res-category" class="form-control" required>
               <option value="">Select Category</option>
-              <!-- Populated dynamically -->
             </select>
           </div>
 
           <div class="form-group">
-            <label for="res-desc">Description & Specifications</label>
-            <textarea id="res-desc" class="form-control" rows="3" placeholder="Condition, accessories included, pickup instructions..." required></textarea>
+            <label for="res-desc">Description &amp; Specifications</label>
+            <textarea id="res-desc" class="form-control" rows="3" placeholder="Condition, included accessories, pickup instructions..." required></textarea>
           </div>
 
-          <div class="modal-footer" style="padding-left:0; padding-right:0; margin-bottom:-1.5rem;">
+          <div class="modal-footer" style="margin: 0 -22px;">
             <button type="button" class="btn btn-outline" onclick="closeAddResourceModal()">Cancel</button>
             <button type="submit" class="btn btn-primary" id="add-res-btn">Add to Inventory</button>
           </div>
@@ -191,7 +221,7 @@
   </div>
 
   <footer>
-    CampusShare &copy; 2026 – Smart Campus Resource Sharing & Booking System
+    CampusShare &copy; 2026 &middot; Campus Resource Management
   </footer>
 
   <script src="/static/js/api.js"></script>
