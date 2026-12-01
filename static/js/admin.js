@@ -1,5 +1,5 @@
 /* ============================================================
-   CampusShare – Administrator Controller
+   Swapiee – Administrator Controller
    File: static/js/admin.js
    ============================================================ */
 

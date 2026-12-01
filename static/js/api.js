@@ -1,5 +1,5 @@
 /* ============================================================
-   CampusShare – Dual Architecture API & Client-Side Engine
+   Swapiee – Dual Architecture API & Client-Side Engine
    File: static/js/api.js
    
    Provides:

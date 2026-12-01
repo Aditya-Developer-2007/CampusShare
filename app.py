@@ -179,7 +179,7 @@ class CampusShareHandler(http.server.SimpleHTTPRequestHandler):
         elif path == "/api/faculty":
             return self._api_get_faculty()
         elif path == "/api/health":
-            return self._send_json({"status": "healthy", "engine": DB_ENGINE, "service": "CampusShare API"})
+            return self._send_json({"status": "healthy", "engine": DB_ENGINE, "service": "Swapiee API"})
 
         self._send_json({"error": "Resource not found"}, 404)
 
@@ -615,7 +615,7 @@ def run_server():
     server_address = ("", PORT)
     httpd = socketserver.TCPServer(server_address, CampusShareHandler)
     print(f"==================================================")
-    print(f" CampusShare Server is running in [{DB_ENGINE.upper()}] Mode!")
+    print(f" Swapiee Server is running in [{DB_ENGINE.upper()}] Mode!")
     print(f" Local URL: http://localhost:{PORT}")
     print(f" Press Ctrl+C in terminal to stop.")
     print(f"==================================================")

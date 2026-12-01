@@ -1,5 +1,5 @@
 /* ============================================================
-   CampusShare – Faculty Dashboard Controller
+   Swapiee – Faculty Dashboard Controller
    File: static/js/faculty.js
    ============================================================ */
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   CampusShare – Authentication Logic & Demo Login
+   Swapiee – Authentication Logic & Demo Login
    File: static/js/auth.js
    ============================================================ */
 
